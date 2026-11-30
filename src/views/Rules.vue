@@ -22,7 +22,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex size-full gap-5 p-10">
+  <div class="flex size-full">
     <div class="size-full flex flex-col gap-12">
       <div class="flex flex-col gap-2">
         <h1 class="text-5xl font-bold">Правила</h1>
@@ -31,7 +31,8 @@ onMounted(async () => {
           }}</p>
       </div>
 
-      <div class="size-full flex flex-col gap-5">
+      <!-- categories -->
+      <div class="flex flex-col gap-10">
         <Category v-for="(c, i) in clientStore.categories" :key="i" :category="c"/>
       </div>
 
@@ -47,27 +48,37 @@ onMounted(async () => {
     </div>
 
     <!-- active rule -->
-    <Card class="w-150 p-5 flex flex-col gap-5">
-      <template v-if="rulesStore.active">
-        <h1 class="text-3xl font-bold">{{ rulesStore.active.rule.name }}</h1>
+    <Teleport to="#right-sidebar">
+      <Card class="w-110 h-full my-5 mr-5">
+        <template v-if="rulesStore.active">
+          <div class="p-3 flex flex-col justify-between size-full">
+            <div class="flex flex-col gap-5">
+              <h1 class="text-3xl font-bold">{{ rulesStore.active.rule.name }}</h1>
 
-        <div class="flex flex-col gap-1">
-          <p class="font-bold">Описание</p>
-          <p class="bg-dark rounded-xl p-2">{{ rulesStore.active.rule.description }}</p>
-        </div>
+              <div class="flex flex-col gap-1">
+                <p class="font-bold">Описание</p>
+                <p class="bg-dark rounded-xl p-2">{{ rulesStore.active.rule.description }}</p>
+              </div>
 
-        <div class="flex flex-col gap-1">
-          <p class="font-bold">Поддерживаемый формат</p>
-          <div class="flex gap-1">
-            <p
-                v-for="(f, i) in rulesStore.active.rule.available_formats"
-                :key="i"
-                class="bg-dark rounded-md p-2">
-              .{{ f }}
-            </p>
+              <div class="flex flex-col gap-1">
+                <p class="font-bold">Поддерживаемый формат</p>
+                <div class="flex gap-1">
+                  <p
+                      v-for="(f, i) in rulesStore.active.rule.available_formats"
+                      :key="i"
+                      class="bg-dark rounded-md p-2">
+                    .{{ f }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <Button @click="rulesStore.active.enabled = !rulesStore.active.enabled">
+              {{ rulesStore.active.enabled ? 'Выключить' : 'Включить' }}
+            </Button>
           </div>
-        </div>
-      </template>
-    </Card>
+        </template>
+      </Card>
+    </Teleport>
   </div>
 </template>

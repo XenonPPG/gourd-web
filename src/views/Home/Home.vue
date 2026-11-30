@@ -26,7 +26,7 @@ onMounted(clientStore.FetchCounter);
 </script>
 
 <template>
-  <div class="flex items-center size-full relative p-5">
+  <div class="flex items-center size-full relative">
     <!-- artifacts -->
     <Card class="h-full w-90 rounded-3xl p-3 py-5 flex flex-col gap-10 relative">
       <h1 class="font-bold text-3xl">Артефакты</h1>

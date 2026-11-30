@@ -1,7 +1,7 @@
 import {computed, ref} from 'vue';
 import {defineStore} from 'pinia';
 import Client, {BaseURL} from "@/api/client.ts";
-import type {DtoCategoryDTO, DtoRuleDTO} from "@/api/gen/Api.ts";
+import type {DtoCategory, DtoRule} from "@/api/gen/Api.ts";
 import {DecodeBase64Json} from "@/scripts/utils.ts";
 
 export enum FileType {
@@ -20,12 +20,12 @@ export interface ArtifactType {
 }
 
 export interface Rule {
-    rule: DtoRuleDTO;
+    rule: DtoRule;
     enabled: boolean | null;
 }
 
 export interface Category {
-    category: DtoCategoryDTO;
+    category: DtoCategory;
     rules: Rule[];
 }
 

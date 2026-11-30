@@ -13,11 +13,16 @@ onMounted(async () => {
 
 <template>
   <div class="flex w-screen min-h-screen">
+    <!-- sidebar -->
     <Sidebar/>
 
+    <!-- main -->
     <div class="flex-1">
-      <RouterView/>
+      <RouterView class="p-5"/>
     </div>
+
+    <!-- right sidebar -->
+    <div id="right-sidebar" class="sticky top-0 h-screen shrink-0 flex flex-col"/>
   </div>
 
   <Dialog/>

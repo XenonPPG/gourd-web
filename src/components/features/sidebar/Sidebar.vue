@@ -5,7 +5,7 @@ import SidebarButton from "@/components/features/sidebar/SidebarButton.vue";
 </script>
 
 <template>
-  <Card class="shrink-0 rounded-none! flex flex-col items-center py-5 px-1 justify-between">
+  <Card class="sticky top-0 h-screen shrink-0 rounded-none! flex flex-col items-center justify-between py-5 px-1">
     <RouterLink class="w-full flex-center" to="/">
       <Logo class="size-12"/>
     </RouterLink>

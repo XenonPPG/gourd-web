@@ -10,8 +10,9 @@ const props = defineProps<{
 
 <template>
   <div>
-    {{ category.category.name }}
-    <Card class="flex flex-col items-start p-0! overflow-hidden">
+    <p class="text-2xl font-bold">{{ category.category.name }}</p>
+    <p>{{ category.category.description }}</p>
+    <Card class="flex flex-col items-start p-0! overflow-hidden mt-2">
       <Rule
           v-for="(r, i) in category.rules"
           :key="i"

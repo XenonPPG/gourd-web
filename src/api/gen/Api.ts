@@ -10,12 +10,13 @@
  * ---------------------------------------------------------------
  */
 
-export interface DtoCategoryDTO {
+export interface DtoCategory {
+    description?: string;
     name?: string;
-    rules?: DtoRuleDTO[];
+    rules?: DtoRule[];
 }
 
-export interface DtoRuleDTO {
+export interface DtoRule {
     available_formats?: string[];
     description?: string;
     enabled_by_default?: boolean;
@@ -392,7 +393,7 @@ export class Api<
          * @request GET:/rules
          */
         rulesList: (params: RequestParams = {}) =>
-            this.request<Record<string, DtoCategoryDTO[]>, Record<string, string>>({
+            this.request<Record<string, DtoCategory[]>, Record<string, string>>({
                 path: `/rules`,
                 method: "GET",
                 format: "json",

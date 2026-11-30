@@ -26,7 +26,7 @@ onMounted(async () => {
     <div class="size-full flex flex-col gap-12">
       <div class="flex flex-col gap-2">
         <h1 class="text-5xl font-bold">Правила</h1>
-        <p>Настройте правила, которые {{
+        <p class="text-muted">Настройте правила, которые {{
             showLeadButton ? 'будут применены к документу' : 'по умолчанию будут применяться к документам'
           }}</p>
       </div>

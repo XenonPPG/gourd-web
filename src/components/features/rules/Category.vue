@@ -11,7 +11,7 @@ const props = defineProps<{
 <template>
   <div>
     <p class="text-2xl font-bold">{{ category.category.name }}</p>
-    <p>{{ category.category.description }}</p>
+    <p class="text-muted">{{ category.category.description }}</p>
     <Card class="flex flex-col items-start p-0! overflow-hidden mt-2">
       <Rule
           v-for="(r, i) in category.rules"

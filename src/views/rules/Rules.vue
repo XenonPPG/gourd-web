@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import {useClient} from "@/stores/client.ts";
 import {onMounted} from "vue";
-import Category from "@/components/features/rules/Category.vue";
-import Card from "@/components/ui/Card.vue";
+import Category from "@/views/rules/category.vue";
 import {useRulesStore} from "@/stores/rules.ts";
 import Button from "@/components/ui/Button.vue";
 import SafeIcon from "@/components/ui/SafeIcon.vue";
+import ViewedRule from "@/views/rules/viewedrule/viewedRule.vue";
 
 const props = defineProps<{
   showLeadButton?: boolean
@@ -48,37 +48,6 @@ onMounted(async () => {
     </div>
 
     <!-- active rule -->
-    <Teleport to="#right-sidebar">
-      <Card class="w-110 h-full my-5 mr-5">
-        <template v-if="rulesStore.active">
-          <div class="p-3 flex flex-col justify-between size-full">
-            <div class="flex flex-col gap-5">
-              <h1 class="text-3xl font-bold">{{ rulesStore.active.rule.name }}</h1>
-
-              <div class="flex flex-col gap-1">
-                <p class="font-bold">Описание</p>
-                <p class="bg-dark rounded-xl p-2">{{ rulesStore.active.rule.description }}</p>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <p class="font-bold">Поддерживаемый формат</p>
-                <div class="flex gap-1">
-                  <p
-                      v-for="(f, i) in rulesStore.active.rule.available_formats"
-                      :key="i"
-                      class="bg-dark rounded-md p-2">
-                    .{{ f }}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <Button @click="rulesStore.active.enabled = !rulesStore.active.enabled">
-              {{ rulesStore.active.enabled ? 'Выключить' : 'Включить' }}
-            </Button>
-          </div>
-        </template>
-      </Card>
-    </Teleport>
+    <viewedRule/>
   </div>
 </template>

@@ -1,6 +1,6 @@
 import {createRouter, createWebHistory} from 'vue-router';
 import Home from "@/views/Home/Home.vue";
-import Rules from "@/views/Rules.vue";
+import Rules from "@/views/rules/Rules.vue";
 import Results from "@/views/Results/Results.vue";
 
 const router = createRouter({

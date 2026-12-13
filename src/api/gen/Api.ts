@@ -16,9 +16,14 @@ export interface DtoCategory {
     rules?: DtoRule[];
 }
 
+export interface DtoDescription {
+    content?: any;
+    key?: string;
+}
+
 export interface DtoRule {
     available_formats?: string[];
-    description?: string;
+    description?: DtoDescription;
     enabled_by_default?: boolean;
     id?: string;
     name?: string;

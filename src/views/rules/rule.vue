@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import {type Rule, useClient} from "@/stores/client.ts";
 import Switch from "@/components/ui/Switch.vue";
-import {useRulesStore} from "@/stores/rules";
+import {useRulesStore} from "@/stores/rules.ts";
 import {onMounted, watch} from "vue";
 
 const props = defineProps<{
@@ -30,7 +30,7 @@ watch(() => props.rule.enabled, ToggleRule);
 <template>
   <button
       class="flex gap-2 size-full hover:bg-muted/15 p-2 py-3.5"
-      @mouseenter="rulesStore.active = rule"
+      @mouseenter="rulesStore.viewed = rule"
       @click.stop="rule.enabled = !rule.enabled">
     <Switch v-model="rule.enabled"/>
     {{ rule.rule.name }}

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type {Category} from "@/stores/client.ts";
 import Card from "@/components/ui/Card.vue";
-import Rule from "@/components/features/rules/Rule.vue";
+import Rule from "@/views/rules/rule.vue";
 
 const props = defineProps<{
   category: Category

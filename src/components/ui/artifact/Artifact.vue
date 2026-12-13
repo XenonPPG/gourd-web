@@ -3,8 +3,9 @@ import {Icon} from "@iconify/vue";
 import {type ArtifactType, FileType} from "@/stores/client.ts";
 import {computed, type HTMLAttributes, ref} from "vue";
 import Card from "@/components/ui/Card.vue";
+import {ExceedsFileNameLengthLimit, FileNameFromArtifact, TrimFileName} from "@/components/ui/artifact/filename.ts";
 
-const MAX_FILE_NAME_LENGTH = 18;
+
 
 export interface ArtifactButton {
   icon: string;
@@ -17,18 +18,11 @@ const props = defineProps<{
   buttons?: ArtifactButton[],
 }>();
 
-const name = computed(() => {
-  const parts = props.artifact.file.name.split(".");
-  if (parts.length == 1) {
-    return parts[0]!;
-  }
-  parts.pop();
-  return parts.join(".");
-});
+const name = computed(() => FileNameFromArtifact(props.artifact, false));
 
-const exceedsLimit = computed(() => name.value.length > MAX_FILE_NAME_LENGTH);
+const exceedsLimit = computed(() => ExceedsFileNameLengthLimit(name.value));
 
-const shortName = computed(() => name.value.slice(0, MAX_FILE_NAME_LENGTH).trimEnd());
+const shortName = computed(() => TrimFileName(name.value));
 
 const icons = {
   'file': "lucide:file",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Artifact, {type ArtifactButton} from "@/components/ui/Artifact.vue";
+import Artifact, {type ArtifactButton} from "@/components/ui/artifact/Artifact.vue";
 import {type ArtifactType, FileType, useClient} from "@/stores/client.ts";
 import {OpenTextDialogue} from "@/views/Home/common.ts";
 

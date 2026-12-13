@@ -3,6 +3,7 @@ import {defineStore} from 'pinia';
 import Client, {BaseURL} from "@/api/client.ts";
 import type {DtoCategory, DtoRule} from "@/api/gen/Api.ts";
 import {DecodeBase64Json} from "@/scripts/utils.ts";
+import {ParseResult, type Result} from "@/scripts/result.ts";
 
 export enum FileType {
     Markdown = "md",
@@ -31,11 +32,14 @@ export interface Category {
 
 export interface ProcessDocumentEventMeta {
     file_type: string;
+    results: Object;
 }
 
 export interface ProcessDocumentResult {
+    artifactId: string;
     file: File;
     type: FileType;
+    results: Result[];
 }
 
 export const useClient = defineStore('client', () => {
@@ -208,6 +212,15 @@ export const useClient = defineStore('client', () => {
                 throw new Error("X-Process-Meta header required");
             }
             const meta = DecodeBase64Json<ProcessDocumentEventMeta>(typeHeader);
+            const res: Result[] = [];
+            for (const r of Object.values(meta.results ?? {})) {
+                const parsed = ParseResult(r);
+                if (!parsed) {
+                    console.error("failed to parse result");
+                    continue;
+                }
+                res.push(parsed);
+            }
 
             const blob = await response.blob();
 
@@ -219,8 +232,10 @@ export const useClient = defineStore('client', () => {
             results.value = [
                 ...(results.value ?? []),
                 {
+                    artifactId: f.id,
                     file: file,
                     type: meta.file_type as FileType,
+                    results: res,
                 },
             ];
         }

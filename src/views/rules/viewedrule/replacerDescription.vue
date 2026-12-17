@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
       :class="{'bg-transparent!':disabled}">
     <p
         class="flex-center text-3xl text-center gap-5 whitespace-nowrap"
-        :class="[textClass, {'text-muted':disabled}]">
+        :class="[textClass, {'text-muted text-xl!':disabled}]">
       {{ desc.from }}
       <span class="text-muted text-sm">
         <SafeIcon icon="lucide:arrow-right"/>

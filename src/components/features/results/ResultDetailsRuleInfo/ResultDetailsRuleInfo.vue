@@ -28,8 +28,8 @@ const disabled = computed(() => props.result.result.total_count == 0);
 </script>
 
 <template>
-  <div class="flex items-center justify-between p-3 rounded-2xl"
-       :class="{'bg-dark':!disabled, 'border-2 border-dashed border-light':disabled}">
+  <div class="flex items-center justify-between rounded-2xl"
+       :class="{'bg-dark p-3':!disabled, 'border-2 border-dashed border-light p-1':disabled}">
     <div class="flex flex-col">
       <!-- temporary always on -->
       <CounterInfo :result="result.result" :rule="rule as DtoRule"/>

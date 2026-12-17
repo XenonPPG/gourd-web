@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import {useClient} from "@/stores/client.ts";
-import {onMounted} from "vue";
 import Category from "@/views/rules/category.vue";
-import {useRulesStore} from "@/stores/rules.ts";
 import Button from "@/components/ui/Button.vue";
 import SafeIcon from "@/components/ui/SafeIcon.vue";
 import ViewedRule from "@/views/rules/viewedrule/viewedRule.vue";
@@ -12,13 +10,6 @@ const props = defineProps<{
 }>();
 
 const clientStore = useClient();
-const rulesStore = useRulesStore();
-
-onMounted(async () => {
-  if (clientStore.categories.length === 0) {
-    await clientStore.FetchCategories();
-  }
-});
 </script>
 
 <template>

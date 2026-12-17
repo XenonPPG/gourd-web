@@ -17,7 +17,9 @@ function ToggleRule() {
   }
 
   if (props.rule.enabled) {
-    client.enabledRuleIds.push(props.rule.rule.id);
+    if (!client.enabledRuleIds.includes(props.rule.rule.id)) {
+      client.enabledRuleIds.push(props.rule.rule.id);
+    }
   } else {
     client.enabledRuleIds = client.enabledRuleIds.filter(id => id !== props.rule.rule.id);
   }

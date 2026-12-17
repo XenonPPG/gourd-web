@@ -7,7 +7,9 @@ import Dialog from "@/components/features/Dialog.vue";
 const client = useClient();
 
 onMounted(async () => {
-  await client.FetchCategories();
+  if (client.categories.length === 0) {
+    await client.FetchCategories();
+  }
 });
 </script>
 

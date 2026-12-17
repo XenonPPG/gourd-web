@@ -59,7 +59,7 @@ const emit = defineEmits(["view"]);
         variant="ghost-muted"
         class="rounded-full aspect-square p-2! hover:bg-card! opacity-0 group-hover:opacity-100 transition-opacity"
         :class="{'opacity-100!':active}">
-      <SafeIcon icon="lucide:eye" class="size-6"/>
+      <SafeIcon :icon="active ? 'lucide:eye-off' : 'lucide:eye'" class="size-6"/>
     </Button>
   </div>
 </template>

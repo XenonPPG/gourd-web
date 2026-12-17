@@ -18,6 +18,18 @@ const clientStore = useClient();
 const items = ref<ArtifactResult[]>([]);
 const selectedItem = ref<ArtifactResult | null>(null);
 
+function handleView(item: ArtifactResult) {
+  if (!selectedItem.value) {
+    selectedItem.value = item;
+  } else {
+    if (selectedItem.value === item) {
+      selectedItem.value = null;
+    } else {
+      selectedItem.value = item;
+    }
+  }
+}
+
 onMounted(async () => {
   if (!clientStore.canProcess) {
     await router.push("/");
@@ -80,7 +92,7 @@ watch(
               :key="a.artifact.id"
               :item="a"
               :active="selectedItem === a"
-              @view="it => selectedItem = it"/>
+              @view="handleView"/>
         </div>
 
         <RouterLink to="/">

@@ -4,9 +4,9 @@ import {onMounted, ref, watch} from "vue";
 import {type ArtifactType, useClient} from "@/stores/client.ts";
 import {useRouter} from "vue-router";
 import Button from "@/components/ui/Button.vue";
-import ResultsArtifact from "@/components/features/results/ResultsArtifact.vue";
+import ResultsArtifact from "@/components/features/results/resultsartifact/ResultsArtifact.vue";
 import type {Result} from "@/scripts/result.ts";
-import ResultsDetails from "@/views/Results/ResultsDetails.vue";
+import ResultsDetails from "@/views/Results/resultsDetails.vue";
 
 export interface ArtifactResult {
   artifact: ArtifactType;

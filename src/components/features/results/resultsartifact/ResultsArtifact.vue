@@ -7,6 +7,7 @@ import {computed} from "vue";
 import Button from "@/components/ui/Button.vue";
 import SafeIcon from "@/components/ui/SafeIcon.vue";
 import type {ArtifactResult} from "@/views/Results/Results.vue";
+import {Download} from "./common";
 
 const dialog = useDialog();
 
@@ -18,19 +19,6 @@ const props = defineProps<{
 async function Copy() {
   const text = await props.item.artifact.file.text();
   await navigator.clipboard.writeText(text);
-}
-
-function Download(file: File) {
-  const url = URL.createObjectURL(file);
-
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = file.name;
-  document.body.appendChild(a);
-  a.click();
-
-  document.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 
 const decoder = new TextDecoder('utf-8');
@@ -47,7 +35,8 @@ const emit = defineEmits(["view"]);
   <div class="flex-center w-full gap-2 group">
     <Artifact
         :artifact="props.item.artifact"
-        :buttons="[
+        :buttons="
+[
               {
                 icon: 'lucide:copy',
                 condition: () => !props.item.artifact.loading && props.item?.artifact.type !== FileType.Docx,

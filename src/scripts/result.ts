@@ -33,7 +33,7 @@ export function ParseResult(raw: any): Result | undefined {
                 rule_id: raw.rule_id,
                 result: {
                     indices: raw.result,
-                    total_count: raw.result.length,
+                    total_count: raw.result.total_count,
                 } as IndicesResult,
                 key: raw.key,
             };

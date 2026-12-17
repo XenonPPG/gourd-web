@@ -30,7 +30,8 @@ const descriptionKey = computed(() => {
 
             <div class="flex flex-col gap-1">
               <text-description v-if="descriptionKey === descriptionType.Text"/>
-              <replacer-description v-else-if="descriptionKey === descriptionType.Replacer"/>
+              <replacer-description v-else-if="descriptionKey === descriptionType.Replacer"
+                                    :content="rulesStore.viewed.rule.description!.content"/>
             </div>
 
             <div class="flex flex-col gap-1">

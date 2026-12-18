@@ -3,7 +3,6 @@ import {FileType} from "@/stores/client.ts";
 import Artifact from "@/components/ui/artifact/Artifact.vue";
 import {useDialog} from "@/stores/dialog.ts";
 import ViewArtifactDialog from "@/components/dialogs/ViewArtifactDialog.vue";
-import {computed} from "vue";
 import Button from "@/components/ui/Button.vue";
 import SafeIcon from "@/components/ui/SafeIcon.vue";
 import type {ArtifactResult} from "@/views/Results/Results.vue";
@@ -22,10 +21,18 @@ async function Copy() {
 }
 
 const decoder = new TextDecoder('utf-8');
-const content = computed(() => decoder.decode(props.item.artifact.data!));
 
-function Expand() {
-  dialog.GetResult(ViewArtifactDialog, props.item.artifact.file.name, content);
+async function getContent() {
+  const artifact = props.item.artifact;
+  if (!artifact.data) {
+    artifact.data = await artifact.file.arrayBuffer();
+  }
+  return decoder.decode(artifact.data);
+}
+
+async function Expand() {
+  const content = await getContent();
+  await dialog.GetResult(ViewArtifactDialog, props.item.artifact.file.name, content);
 }
 
 const emit = defineEmits(["view"]);

@@ -31,7 +31,9 @@ function Edit() {
 const buttons: ArtifactButton[] = [
   {
     icon: 'lucide:pencil',
-    condition: () => props.artifact.type !== FileType.Docx && !props.artifact.loading,
+    condition: () =>
+        (props.artifact.type === FileType.Text || props.artifact.type === FileType.Markdown) &&
+        !props.artifact.loading && props.artifact.data !== null,
     action: Edit
   },
   {

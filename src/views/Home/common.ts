@@ -19,7 +19,7 @@ export async function OpenTextDialogue(defaultValue?: AddTextDialogResult, targe
     const clientStore = useClient();
 
     if (target) {
-        await clientStore.EditRaw(target.id, result.text, result.type);
+        await clientStore.EditText(target.id, result.text, result.type);
     } else {
         await clientStore.AddRaw(result.text, result.type);
     }

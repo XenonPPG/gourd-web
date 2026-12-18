@@ -153,9 +153,9 @@ export const useClient = defineStore('client', () => {
         await LoadArtifactData(id, f);
     }
 
-    async function EditRaw(id: string, content: string, type?: FileType) {
+    async function EditText(id: string, content: string, type?: FileType) {
         const art = artifacts.value.find((a) => a.id === id);
-        if (!art || !art.isRaw) {
+        if (!art) {
             return;
         }
 
@@ -163,6 +163,7 @@ export const useClient = defineStore('client', () => {
             type: "text/plain",
         });
 
+        art.isRaw = true;
         return EditArtifact(id, file, type);
     }
 
@@ -252,7 +253,7 @@ export const useClient = defineStore('client', () => {
         AddFile,
         AddFiles,
         EditArtifact,
-        EditRaw,
+        EditText,
         RemoveArtifact,
         FetchCounter,
         categories,

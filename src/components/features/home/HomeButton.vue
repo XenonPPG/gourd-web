@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<{
 <template>
   <div class="flex-center flex-col relative">
     <Button :variant="variant"
-            class="rounded-full aspect-square size-20 flex-center active:scale-105   transition-transform ease-in-out"
+            class="rounded-full aspect-square size-20 flex-center transition-transform ease-in-out"
             v-bind="$attrs">
       <SafeIcon :icon="icon" class="size-9"/>
     </Button>
